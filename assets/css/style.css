@@ -19,6 +19,9 @@
 
 body {
   font-family: Inter, sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 header {
@@ -27,8 +30,6 @@ header {
   justify-content: space-between;
   border-bottom: 1px solid var(--color-border);
   line-height: 1.4;
-  position: absolute;
-  width: 100vw;
   background-color: var(--color-surface);
 }
 
@@ -43,12 +44,12 @@ header > h1 {
 }
 
 .wrap {
-  width: 100vw;
   min-height: 100vh;
   background-color: var(--color-bg);
   display: flex;
   justify-content: center;
   align-items: center;
+  flex: 1;
 }
 
 .profile-container {
@@ -81,7 +82,6 @@ header > h1 {
 .profile-detail {
   display: flex;
   flex-direction: column;
-  flex-shrink: 1;
 }
 
 .profile-detail > h2 {
@@ -113,7 +113,7 @@ header > h1 {
   margin-bottom: 24px;
 }
 
-.social-container > ul button {
+.social-container > ul a {
   background-color: var(--color-primary-soft);
   color: var(--color-primary);
   padding: 10px 20px;
@@ -124,17 +124,18 @@ header > h1 {
   line-height: 1.4;
   transition: all 0.2s ease-in-out;
   cursor: pointer;
+  text-decoration: none;
 }
 
-.social-container > ul button:hover {
+.social-container > ul a:hover {
   background-color: var(--color-primary-hover);
   color: var(--color-surface);
 }
 
-.social-container > ul button:focus {
+.social-container > ul a:focus-visible {
   outline: 2px solid var(--color-primary);
   background-color: var(--color-primary-soft);
-  color: var(--color-primary);
+  color: var(--color-focus);
 }
 
 .skills > h3 {
@@ -148,6 +149,7 @@ header > h1 {
 .skills > ul {
   display: flex;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .skills > ul li {
@@ -161,10 +163,8 @@ header > h1 {
 }
 
 footer {
-  position: fixed;
-  bottom: 40px;
-  left: 50%;
-  transform: translateX(-50%);
+  text-align: center;
+  margin-bottom: 20px;
 }
 
 @media screen and (max-width: 768px) {
